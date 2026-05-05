@@ -21,6 +21,11 @@ import {
   telegramMtprotoConfig,
 } from './config/configuration';
 import { SharedModule } from './shared/shared.module';
+import { JobsModule } from './jobs/jobs.module';
+import { HRContactsModule } from './hr-contacts/hr-contacts.module';
+import { ResumesModule } from './resumes/resumes.module';
+import { ApplicationsModule } from './applications/applications.module';
+import { QdrantModule } from './ai/rag/qdrant.module';
 
 @Module({
   imports: [
@@ -88,6 +93,11 @@ import { SharedModule } from './shared/shared.module';
 
     // ── Shared (logger, filter, interceptor) ──────────────────────────
     SharedModule,
+    JobsModule,
+    HRContactsModule,
+    ResumesModule,
+    ApplicationsModule,
+    QdrantModule,
   ],
   providers: [
     { provide: APP_GUARD, useClass: ThrottlerGuard },

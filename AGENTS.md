@@ -18,7 +18,7 @@
 ### Scraping & Communication Skills
 | File | When to apply |
 |---|---|
-| `scrapers/playwright-scraping.instructions.md` | `src/scrapers/**` — PlaywrightService, stealth, rate limiting |
+| `scrapers/playwright-scraping.instructions.md` | `src/scrapers/linkedin/**`, `src/scrapers/habr/**` — PlaywrightService, stealth, rate limiting |
 | `telegram/telegram-communication.instructions.md` | `src/communication/**`, `src/telegram/**` — gramjs, bot commands, LangGraph resume |
 
 ### LangChain / LangGraph Skills — `.github/instructions/langchain/`
@@ -57,7 +57,7 @@ job.found (EventEmitter2)
 
 | Feature | NestJS Module | Key Services |
 |---|---|---|
-| Scraping | `ScrapersModule` | `PlaywrightService`, `LinkedInScraper`, `HHScraper`, `HabrScraper` |
+| Scraping | `ScrapersModule` | `PlaywrightService`, `LinkedInScraper`, `HhApiService`, `HabrScraper` |
 | AI / LangGraph | `AiModule` | `OpenAIService`, `RagService`, `ResumeAdaptationGraph`, `CoverLetterGraph`, `CommunicationGraph` |
 | Communication | `CommunicationModule` | `GramjsService`, `CommunicationService` |
 | Notifications | `TelegramModule` | `TelegramBotService` |

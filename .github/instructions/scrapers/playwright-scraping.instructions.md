@@ -1,5 +1,5 @@
 ---
-applyTo: "src/scrapers/**/*.ts"
+applyTo: "src/scrapers/linkedin/**/*.ts,src/scrapers/habr/**/*.ts"
 ---
 
 # Playwright Scraping Rules

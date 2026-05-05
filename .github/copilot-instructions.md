@@ -18,7 +18,8 @@ Always apply the relevant skill files below before generating or modifying code.
 | Controllers, DTOs, interceptors, pipes | `.github/instructions/nestjs/nestjs-api-design.instructions.md` |
 | `*.spec.ts` or `test/**` files | `.github/instructions/nestjs/nestjs-testing.instructions.md` |
 | BullMQ processors, queues, schedulers | `.github/instructions/nestjs/nestjs-queues.instructions.md` |
-| `src/scrapers/**` — Playwright + stealth scraping | `.github/instructions/scrapers/playwright-scraping.instructions.md` |
+| `src/scrapers/linkedin/**`, `src/scrapers/habr/**` — Playwright + stealth | `.github/instructions/scrapers/playwright-scraping.instructions.md` |
+| `src/scrapers/hh/**` — официальный REST API hh.ru (OAuth2, без браузера) | `.github/instructions/nestjs/nestjs-architecture.instructions.md` |
 | `src/communication/**`, `src/telegram/**` | `.github/instructions/telegram/telegram-communication.instructions.md` |
 | `src/ai/**` — LangGraph graphs/nodes | `.github/instructions/langchain/langgraph-fundamentals.instructions.md` |
 | Checkpointers, thread_id, persistence | `.github/instructions/langchain/langgraph-persistence.instructions.md` |
@@ -31,7 +32,7 @@ Always apply the relevant skill files below before generating or modifying code.
 src/
   config/          ← @nestjs/config + Joi validation
   shared/          ← global filter, interceptor, logger (SharedModule)
-  scrapers/        ← linkedin/, hh/, habr/  (Playwright + stealth)
+  scrapers/        ← linkedin/, habr/ (Playwright + stealth); hh/ (official REST API, no browser)
   jobs/            ← Job entity + service + repository
   hr-contacts/     ← HRContact entity
   resumes/         ← Resume versions
