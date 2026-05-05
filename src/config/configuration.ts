@@ -50,6 +50,10 @@ export const hhConfig = registerAs('hh', () => ({
   accessToken: process.env.HH_ACCESS_TOKEN ?? '',
 }));
 
+export const telegramChannelsConfig = registerAs('telegramChannels', () => ({
+  channels: process.env.TELEGRAM_JOB_CHANNELS?.split(',').map((item) => item.trim()).filter(Boolean) ?? [],
+}));
+
 export const jwtConfig = registerAs('jwt', () => ({
   secret: process.env.JWT_SECRET,
   issuer: process.env.JWT_ISSUER ?? 'job-hunting-automation',

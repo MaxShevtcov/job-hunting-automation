@@ -35,6 +35,7 @@
     "@nestjs/throttler": "^6.2.0",
     "@nestjs/terminus": "^11.0.0",
     "@nestjs/schedule": "^4.1.0",
+    "@nestjs/axios": "^4.0.1",
     "typeorm": "^0.3.20",
     "pg": "^8.13.0",
     "bullmq": "^5.34.0",

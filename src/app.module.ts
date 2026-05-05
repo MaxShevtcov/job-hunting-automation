@@ -18,6 +18,7 @@ import {
   qdrantConfig,
   redisConfig,
   telegramBotConfig,
+  telegramChannelsConfig,
   telegramMtprotoConfig,
 } from './config/configuration';
 import { SharedModule } from './shared/shared.module';
@@ -26,6 +27,7 @@ import { HRContactsModule } from './hr-contacts/hr-contacts.module';
 import { ResumesModule } from './resumes/resumes.module';
 import { ApplicationsModule } from './applications/applications.module';
 import { QdrantModule } from './ai/rag/qdrant.module';
+import { ScrapersModule } from './scrapers/scrapers.module';
 
 @Module({
   imports: [
@@ -41,6 +43,7 @@ import { QdrantModule } from './ai/rag/qdrant.module';
         openaiConfig,
         telegramBotConfig,
         telegramMtprotoConfig,
+        telegramChannelsConfig,
         linkedinConfig,
         hhConfig,
         jwtConfig,
@@ -98,6 +101,7 @@ import { QdrantModule } from './ai/rag/qdrant.module';
     ResumesModule,
     ApplicationsModule,
     QdrantModule,
+    ScrapersModule,
   ],
   providers: [
     { provide: APP_GUARD, useClass: ThrottlerGuard },

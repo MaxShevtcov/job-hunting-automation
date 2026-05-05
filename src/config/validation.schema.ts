@@ -30,6 +30,7 @@ export const validationSchema = Joi.object({
   TELEGRAM_API_ID: Joi.number().required(),
   TELEGRAM_API_HASH: Joi.string().required(),
   TELEGRAM_SESSION: Joi.string().allow('').optional(),
+  TELEGRAM_JOB_CHANNELS: Joi.string().required(),
 
   // LinkedIn scraper (optional for initial run)
   LINKEDIN_EMAIL: Joi.string().email().optional(),

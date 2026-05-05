@@ -36,6 +36,7 @@ test-results/
 # Telegram MTProto session files
 *.session
 *.session-journal
+linkedin-session.json
 
 # TypeORM SQLite (dev fallback)
 *.sqlite
