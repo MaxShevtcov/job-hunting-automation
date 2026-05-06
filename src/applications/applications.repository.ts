@@ -51,4 +51,8 @@ export class ApplicationsRepository {
   updateCoverLetter(id: string, coverLetter: string): Promise<UpdateResult> {
     return this.repo.update(id, { coverLetter });
   }
+
+  create(data: Partial<Application>): Promise<Application> {
+    return this.repo.save(this.repo.create(data));
+  }
 }
