@@ -7,6 +7,7 @@ import { ResumesModule } from '../resumes/resumes.module';
 import { CHECKPOINTER_TOKEN, checkpointerProvider } from './langgraph/checkpointer.provider';
 import { OpenAIService } from './llm/openai.service';
 import { RagService } from './rag/rag.service';
+import { CorrespondenceEmbedService } from './correspondence-embed.service';
 import { ResumeAdaptationGraph } from './langgraph/graphs/resume-adaptation.graph';
 import { CoverLetterGraph } from './langgraph/graphs/cover-letter.graph';
 import { CommunicationGraph } from './langgraph/graphs/communication.graph';
@@ -26,6 +27,7 @@ export { CHECKPOINTER_TOKEN };
     checkpointerProvider,
     OpenAIService,
     RagService,
+    CorrespondenceEmbedService,
     ResumeAdaptationGraph,
     CoverLetterGraph,
     CommunicationGraph,
