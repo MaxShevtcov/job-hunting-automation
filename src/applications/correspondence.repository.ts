@@ -23,6 +23,10 @@ export class CorrespondenceRepository {
       .getMany();
   }
 
+  create(data: Partial<Correspondence>): Promise<Correspondence> {
+    return this.repo.save(this.repo.create(data));
+  }
+
   markEmbedded(id: string): Promise<UpdateResult> {
     return this.repo.update(id, { embeddedAt: () => 'CURRENT_TIMESTAMP' });
   }

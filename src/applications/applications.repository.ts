@@ -16,6 +16,19 @@ export class ApplicationsRepository {
     return this.repo.find({ where: { status }, order: { createdAt: 'DESC' } });
   }
 
+  findByHrContactUsernames(usernames: string[]): Promise<Application[]> {
+    const query = this.repo
+      .createQueryBuilder('application')
+      .leftJoinAndSelect('application.hrContact', 'hrContact')
+      .where('hrContact.telegramUsername IS NOT NULL');
+
+    if (usernames.length > 0) {
+      query.andWhere('hrContact.telegramUsername IN (:...usernames)', { usernames });
+    }
+
+    return query.getMany();
+  }
+
   async findWithRelations(id: string): Promise<Application | null> {
     return this.repo.findOne({
       where: { id },
