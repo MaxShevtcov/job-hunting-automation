@@ -10,6 +10,7 @@ import { RagService } from './rag/rag.service';
 import { ResumeAdaptationGraph } from './langgraph/graphs/resume-adaptation.graph';
 import { CoverLetterGraph } from './langgraph/graphs/cover-letter.graph';
 import { CommunicationGraph } from './langgraph/graphs/communication.graph';
+import { AiProcessor } from '../queue/processors/ai.processor';
 
 export { CHECKPOINTER_TOKEN };
 
@@ -28,6 +29,7 @@ export { CHECKPOINTER_TOKEN };
     ResumeAdaptationGraph,
     CoverLetterGraph,
     CommunicationGraph,
+    AiProcessor,
   ],
   exports: [
     CHECKPOINTER_TOKEN,
