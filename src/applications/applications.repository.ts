@@ -34,4 +34,8 @@ export class ApplicationsRepository {
   updateDraft(id: string, draft: string): Promise<UpdateResult> {
     return this.repo.update(id, { messageDraft: draft });
   }
+
+  updateCoverLetter(id: string, coverLetter: string): Promise<UpdateResult> {
+    return this.repo.update(id, { coverLetter });
+  }
 }

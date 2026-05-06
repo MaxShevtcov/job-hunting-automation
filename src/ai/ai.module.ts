@@ -8,6 +8,7 @@ import { CHECKPOINTER_TOKEN, checkpointerProvider } from './langgraph/checkpoint
 import { OpenAIService } from './llm/openai.service';
 import { RagService } from './rag/rag.service';
 import { ResumeAdaptationGraph } from './langgraph/graphs/resume-adaptation.graph';
+import { CoverLetterGraph } from './langgraph/graphs/cover-letter.graph';
 
 export { CHECKPOINTER_TOKEN };
 
@@ -24,7 +25,8 @@ export { CHECKPOINTER_TOKEN };
     OpenAIService,
     RagService,
     ResumeAdaptationGraph,
+    CoverLetterGraph,
   ],
-  exports: [CHECKPOINTER_TOKEN, OpenAIService, RagService, ResumeAdaptationGraph],
+  exports: [CHECKPOINTER_TOKEN, OpenAIService, RagService, ResumeAdaptationGraph, CoverLetterGraph],
 })
 export class AiModule {}
