@@ -15,6 +15,10 @@ export class ResumesRepository {
     return this.repo.findOne({ order: { version: 'DESC' } });
   }
 
+  findAll(): Promise<Resume[]> {
+    return this.repo.find({ order: { createdAt: 'DESC' } });
+  }
+
   save(resume: Partial<Resume>): Promise<Resume> {
     return this.repo.save(this.repo.create(resume));
   }
