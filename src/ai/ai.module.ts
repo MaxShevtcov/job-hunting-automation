@@ -7,6 +7,7 @@ import { ResumesModule } from '../resumes/resumes.module';
 import { CHECKPOINTER_TOKEN, checkpointerProvider } from './langgraph/checkpointer.provider';
 import { OpenAIService } from './llm/openai.service';
 import { RagService } from './rag/rag.service';
+import { ResumeAdaptationGraph } from './langgraph/graphs/resume-adaptation.graph';
 
 export { CHECKPOINTER_TOKEN };
 
@@ -18,7 +19,12 @@ export { CHECKPOINTER_TOKEN };
     ResumesModule,
     ApplicationsModule,
   ],
-  providers: [checkpointerProvider, OpenAIService, RagService],
-  exports: [CHECKPOINTER_TOKEN, OpenAIService, RagService],
+  providers: [
+    checkpointerProvider,
+    OpenAIService,
+    RagService,
+    ResumeAdaptationGraph,
+  ],
+  exports: [CHECKPOINTER_TOKEN, OpenAIService, RagService, ResumeAdaptationGraph],
 })
 export class AiModule {}

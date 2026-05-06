@@ -27,6 +27,10 @@ export class ApplicationsRepository {
     return this.repo.update(id, { status });
   }
 
+  updateResume(id: string, resumeId: string): Promise<UpdateResult> {
+    return this.repo.update(id, { resumeId });
+  }
+
   updateDraft(id: string, draft: string): Promise<UpdateResult> {
     return this.repo.update(id, { messageDraft: draft });
   }
