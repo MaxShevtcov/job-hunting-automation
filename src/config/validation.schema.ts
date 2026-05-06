@@ -25,6 +25,7 @@ export const validationSchema = Joi.object({
 
   // Telegram Bot
   TELEGRAM_BOT_TOKEN: Joi.string().required(),
+  TELEGRAM_OWNER_CHAT_ID: Joi.number().required(),
 
   // Telegram MTProto (gramjs)
   TELEGRAM_API_ID: Joi.number().required(),

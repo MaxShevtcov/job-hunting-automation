@@ -38,6 +38,10 @@ export const telegramMtprotoConfig = registerAs('telegramMtproto', () => ({
   session: process.env.TELEGRAM_SESSION ?? '',
 }));
 
+export const telegramOwnerConfig = registerAs('telegramOwner', () => ({
+  chatId: parseInt(process.env.TELEGRAM_OWNER_CHAT_ID ?? '0', 10),
+}));
+
 export const linkedinConfig = registerAs('linkedin', () => ({
   email: process.env.LINKEDIN_EMAIL ?? '',
   password: process.env.LINKEDIN_PASSWORD ?? '',

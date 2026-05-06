@@ -20,6 +20,7 @@ import {
   telegramBotConfig,
   telegramChannelsConfig,
   telegramMtprotoConfig,
+  telegramOwnerConfig,
 } from './config/configuration';
 import { SharedModule } from './shared/shared.module';
 import { JobsModule } from './jobs/jobs.module';
@@ -29,6 +30,8 @@ import { ApplicationsModule } from './applications/applications.module';
 import { AiModule } from './ai/ai.module';
 import { QdrantModule } from './ai/rag/qdrant.module';
 import { ScrapersModule } from './scrapers/scrapers.module';
+import { CommunicationModule } from './communication/communication.module';
+import { TelegramModule } from './telegram/telegram.module';
 
 @Module({
   imports: [
@@ -44,6 +47,7 @@ import { ScrapersModule } from './scrapers/scrapers.module';
         openaiConfig,
         telegramBotConfig,
         telegramMtprotoConfig,
+        telegramOwnerConfig,
         telegramChannelsConfig,
         linkedinConfig,
         hhConfig,
@@ -101,6 +105,8 @@ import { ScrapersModule } from './scrapers/scrapers.module';
     HRContactsModule,
     ResumesModule,
     ApplicationsModule,
+    CommunicationModule,
+    TelegramModule,
     QdrantModule,
     AiModule,
     ScrapersModule,
