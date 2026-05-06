@@ -11,8 +11,17 @@ export class HRContactsRepository {
     return this.repo.findOneBy({ id });
   }
 
-  findByJobId(jobId: string): Promise<HRContact[]> {
-    return this.repo.find({ where: { jobId } });
+  findByJobId(jobId: string, offset = 0, limit = 20): Promise<HRContact[]> {
+    return this.repo.find({
+      where: { jobId },
+      order: { createdAt: 'DESC' },
+      skip: offset,
+      take: limit,
+    });
+  }
+
+  findAll(offset = 0, limit = 20): Promise<HRContact[]> {
+    return this.repo.find({ order: { createdAt: 'DESC' }, skip: offset, take: limit });
   }
 
   save(contact: Partial<HRContact>): Promise<HRContact> {
