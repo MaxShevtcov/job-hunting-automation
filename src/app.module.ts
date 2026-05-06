@@ -26,6 +26,7 @@ import { JobsModule } from './jobs/jobs.module';
 import { HRContactsModule } from './hr-contacts/hr-contacts.module';
 import { ResumesModule } from './resumes/resumes.module';
 import { ApplicationsModule } from './applications/applications.module';
+import { AiModule } from './ai/ai.module';
 import { QdrantModule } from './ai/rag/qdrant.module';
 import { ScrapersModule } from './scrapers/scrapers.module';
 
@@ -101,6 +102,7 @@ import { ScrapersModule } from './scrapers/scrapers.module';
     ResumesModule,
     ApplicationsModule,
     QdrantModule,
+    AiModule,
     ScrapersModule,
   ],
   providers: [
