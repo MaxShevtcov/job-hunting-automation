@@ -102,6 +102,47 @@ describe('CommunicationService', () => {
     expect(applicationsRepositoryMock.updateStatus).toHaveBeenCalledWith('app-3', ApplicationStatus.DRAFT);
   });
 
+  it('should handle communication approve event and send message', async () => {
+    const applicationId = 'app-4';
+    const application = {
+      id: applicationId,
+      messageDraft: 'Draft text',
+      hrContact: { telegramUsername: '@hr_user' },
+    };
+    applicationsRepositoryMock.findWithRelations.mockResolvedValue(application);
+
+    await service.handleCommunicationApprove({
+      applicationId,
+      approvedText: 'Approved text',
+    });
+
+    expect(communicationGraphMock.resume).toHaveBeenCalledWith(applicationId, 'Approved text');
+    expect(gramjsServiceMock.sendMessage).toHaveBeenCalledWith('@hr_user', 'Approved text');
+    expect(correspondenceRepositoryMock.create).toHaveBeenCalledWith({
+      applicationId,
+      direction: CorrespondenceDirection.OUT,
+      content: 'Approved text',
+      platform: CorrespondencePlatform.TELEGRAM,
+    });
+    expect(applicationsRepositoryMock.updateStatus).toHaveBeenCalledWith(applicationId, ApplicationStatus.APPLIED);
+  });
+
+  it('should handle communication reject event without throwing', async () => {
+    await expect(service.handleCommunicationReject({ applicationId: 'app-5' })).resolves.toBeUndefined();
+
+    expect(applicationsRepositoryMock.updateStatus).toHaveBeenCalledWith('app-5', ApplicationStatus.DRAFT);
+  });
+
+  it('should swallow exceptions in communication approve event handler', async () => {
+    applicationsRepositoryMock.findWithRelations.mockRejectedValue(new Error('database failure'));
+
+    await expect(
+      service.handleCommunicationApprove({ applicationId: 'app-6', approvedText: 'test' }),
+    ).resolves.toBeUndefined();
+
+    expect(applicationsRepositoryMock.updateStatus).not.toHaveBeenCalledWith('app-6', ApplicationStatus.APPLIED);
+  });
+
   it('should create correspondence records for unread HR messages', async () => {
     applicationsRepositoryMock.findByHrContactUsernames.mockResolvedValue([
       {
@@ -122,5 +163,6 @@ describe('CommunicationService', () => {
       content: 'Hello',
       platform: CorrespondencePlatform.TELEGRAM,
     });
+    expect(applicationsRepositoryMock.updateStatus).toHaveBeenCalledWith('app-1', ApplicationStatus.REPLIED);
   });
 });

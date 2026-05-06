@@ -1,5 +1,5 @@
 import { Injectable } from '@nestjs/common';
-import { EventEmitter2 } from '@nestjs/event-emitter';
+import { EventEmitter2, OnEvent } from '@nestjs/event-emitter';
 import { ApplicationsRepository } from '../applications/applications.repository';
 import { CorrespondenceRepository } from '../applications/correspondence.repository';
 import { CorrespondenceDirection } from '../applications/enums/correspondence-direction.enum';
@@ -70,6 +70,24 @@ export class CommunicationService {
     await this.applicationsRepository.updateStatus(applicationId, ApplicationStatus.DRAFT);
   }
 
+  @OnEvent('communication.approve')
+  async handleCommunicationApprove(payload: { applicationId: string; approvedText?: string }): Promise<void> {
+    try {
+      await this.approveAndSend(payload.applicationId, payload.approvedText);
+    } catch (error) {
+      // Swallow exceptions to prevent event handler bubbling
+    }
+  }
+
+  @OnEvent('communication.reject')
+  async handleCommunicationReject(payload: { applicationId: string }): Promise<void> {
+    try {
+      await this.reject(payload.applicationId);
+    } catch (error) {
+      // Swallow exceptions to prevent event handler bubbling
+    }
+  }
+
   async checkInbox(): Promise<void> {
     const applications = await this.applicationsRepository.findByHrContactUsernames([]);
     const usernames = applications
@@ -99,6 +117,8 @@ export class CommunicationService {
         content: message.text,
         platform: CorrespondencePlatform.TELEGRAM,
       });
+
+      await this.applicationsRepository.updateStatus(application.id, ApplicationStatus.REPLIED);
     }
   }
 }
