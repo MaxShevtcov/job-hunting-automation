@@ -41,4 +41,14 @@ describe('JobsRepository', () => {
     expect(mockRepo.find).toHaveBeenCalledWith({ where: { source: JobSource.HH }, order: { scrapedAt: 'DESC' } });
     expect(result).toBe(expected);
   });
+
+  it('should find jobs by status', async () => {
+    const expected = [{ id: '456', status: JobStatus.NEW } as Job];
+    mockRepo.find = jest.fn().mockResolvedValue(expected);
+
+    const result = await repository.findByStatus(JobStatus.NEW);
+
+    expect(mockRepo.find).toHaveBeenCalledWith({ where: { status: JobStatus.NEW }, order: { scrapedAt: 'DESC' } });
+    expect(result).toBe(expected);
+  });
 });

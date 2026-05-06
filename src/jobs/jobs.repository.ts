@@ -34,6 +34,10 @@ export class JobsRepository {
     return this.repo.update(id, { status });
   }
 
+  findByStatus(status: JobStatus): Promise<Job[]> {
+    return this.repo.find({ where: { status }, order: { scrapedAt: 'DESC' } });
+  }
+
   findPaginated(offset: number, limit: number): Promise<[Job[], number]> {
     return this.repo.findAndCount({
       order: { scrapedAt: 'DESC' },
