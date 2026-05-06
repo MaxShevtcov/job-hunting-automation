@@ -38,8 +38,24 @@ export class JobsRepository {
     return this.repo.find({ where: { status }, order: { scrapedAt: 'DESC' } });
   }
 
-  findPaginated(offset: number, limit: number): Promise<[Job[], number]> {
+  findPaginated(
+    offset: number,
+    limit: number,
+    status?: JobStatus,
+    source?: JobSource,
+  ): Promise<[Job[], number]> {
+    const where: Partial<Record<'status' | 'source', JobStatus | JobSource>> = {};
+
+    if (status) {
+      where.status = status;
+    }
+
+    if (source) {
+      where.source = source;
+    }
+
     return this.repo.findAndCount({
+      where: Object.keys(where).length ? (where as any) : undefined,
       order: { scrapedAt: 'DESC' },
       skip: offset,
       take: limit,
