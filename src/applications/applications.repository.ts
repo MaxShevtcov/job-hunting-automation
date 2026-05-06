@@ -55,4 +55,11 @@ export class ApplicationsRepository {
   create(data: Partial<Application>): Promise<Application> {
     return this.repo.save(this.repo.create(data));
   }
+
+  findAll(status?: ApplicationStatus): Promise<Application[]> {
+    return this.repo.find({
+      where: status ? { status } : undefined,
+      order: { createdAt: 'DESC' },
+    });
+  }
 }

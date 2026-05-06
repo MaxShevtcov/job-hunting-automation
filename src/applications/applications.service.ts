@@ -1,6 +1,6 @@
-import { Injectable, Logger } from '@nestjs/common';
-import { OnEvent } from '@nestjs/event-emitter';
+import { EventEmitter2, OnEvent } from '@nestjs/event-emitter';
 import { InjectQueue } from '@nestjs/bullmq';
+import { Injectable, Logger, NotFoundException } from '@nestjs/common';
 import { Queue } from 'bullmq';
 import { ApplicationsRepository } from './applications.repository';
 import { JobsRepository } from '../jobs/jobs.repository';
@@ -16,6 +16,7 @@ export class ApplicationsService {
     private readonly applicationsRepository: ApplicationsRepository,
     private readonly jobsRepository: JobsRepository,
     private readonly resumesRepository: ResumesRepository,
+    private readonly eventEmitter: EventEmitter2,
     @InjectQueue('ai') private readonly aiQueue: Queue,
     @InjectQueue('communication') private readonly communicationQueue: Queue,
   ) {}
@@ -48,13 +49,53 @@ export class ApplicationsService {
     }
   }
 
-  async createFromJob(jobId: string) {
+  async findAll(query: { status?: ApplicationStatus }) {
+    return this.applicationsRepository.findAll(query.status);
+  }
+
+  async findById(id: string) {
+    const application = await this.applicationsRepository.findWithRelations(id);
+    if (!application) {
+      throw new NotFoundException(`Application ${id} not found`);
+    }
+
+    return application;
+  }
+
+  async createFromJob(jobId: string, hrContactId?: string) {
+    const job = await this.jobsRepository.findById(jobId);
+    if (!job) {
+      throw new NotFoundException(`Job ${jobId} not found`);
+    }
+
     const resume = await this.resumesRepository.findLatest();
 
     return this.applicationsRepository.create({
       jobId,
+      hrContactId,
       resumeId: resume?.id,
       status: ApplicationStatus.PENDING,
     });
+  }
+
+  async approve(id: string, dto: { approvedText?: string }) {
+    const application = await this.applicationsRepository.findById(id);
+    if (!application) {
+      throw new NotFoundException(`Application ${id} not found`);
+    }
+
+    this.eventEmitter.emit('communication.approve', {
+      applicationId: id,
+      approvedText: dto.approvedText,
+    });
+  }
+
+  async reject(id: string) {
+    const application = await this.applicationsRepository.findById(id);
+    if (!application) {
+      throw new NotFoundException(`Application ${id} not found`);
+    }
+
+    this.eventEmitter.emit('communication.reject', { applicationId: id });
   }
 }

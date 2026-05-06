@@ -10,13 +10,20 @@ describe('ApplicationsService', () => {
   let service: ApplicationsService;
   const applicationsRepositoryMock = {
     create: jest.fn(),
+    findAll: jest.fn(),
+    findWithRelations: jest.fn(),
+    findById: jest.fn(),
   };
   const jobsRepositoryMock = {
     findByStatus: jest.fn(),
     updateStatus: jest.fn(),
+    findById: jest.fn(),
   };
   const resumesRepositoryMock = {
     findLatest: jest.fn(),
+  };
+  const eventEmitterMock = {
+    emit: jest.fn(),
   };
   const aiQueueMock = {
     add: jest.fn(),
@@ -31,6 +38,7 @@ describe('ApplicationsService', () => {
       applicationsRepositoryMock as unknown as ApplicationsRepository,
       jobsRepositoryMock as unknown as JobsRepository,
       resumesRepositoryMock as unknown as ResumesRepository,
+      eventEmitterMock as unknown as any,
       aiQueueMock as unknown as Queue,
       communicationQueueMock as unknown as Queue,
     );
@@ -41,6 +49,7 @@ describe('ApplicationsService', () => {
       { id: 'job-1' },
       { id: 'job-2' },
     ]);
+    jobsRepositoryMock.findById.mockResolvedValueOnce({ id: 'job-1' }).mockResolvedValueOnce({ id: 'job-2' });
     resumesRepositoryMock.findLatest.mockResolvedValue({ id: 'resume-1' });
     applicationsRepositoryMock.create.mockImplementation(async (data) => ({ id: `app-${data.jobId}`, ...data }));
 
@@ -85,8 +94,30 @@ describe('ApplicationsService', () => {
     await expect(service.handleApplicationReady({ applicationId: 'app-4' })).resolves.toBeUndefined();
   });
 
+  it('findAll returns list of applications', async () => {
+    applicationsRepositoryMock.findAll = jest.fn().mockResolvedValue([{ id: 'app-1' }]);
+
+    const result = await service.findAll({});
+
+    expect(result).toEqual([{ id: 'app-1' }]);
+    expect(applicationsRepositoryMock.findAll).toHaveBeenCalledWith(undefined);
+  });
+
+  it('findById throws when missing', async () => {
+    applicationsRepositoryMock.findWithRelations.mockResolvedValue(null);
+
+    await expect(service.findById('missing')).rejects.toThrow('Application missing not found');
+  });
+
+  it('createFromJob throws when job missing', async () => {
+    jobsRepositoryMock.findById = jest.fn().mockResolvedValue(null);
+
+    await expect(service.createFromJob('missing')).rejects.toThrow('Job missing not found');
+  });
+
   it('createFromJob uses ResumesRepository.findLatest and ApplicationsRepository.create', async () => {
     resumesRepositoryMock.findLatest.mockResolvedValue({ id: 'resume-current' });
+    jobsRepositoryMock.findById = jest.fn().mockResolvedValue({ id: 'job-5' });
     applicationsRepositoryMock.create.mockResolvedValue({ id: 'app-5', jobId: 'job-5' });
 
     const application = await service.createFromJob('job-5');
@@ -94,6 +125,7 @@ describe('ApplicationsService', () => {
     expect(resumesRepositoryMock.findLatest).toHaveBeenCalled();
     expect(applicationsRepositoryMock.create).toHaveBeenCalledWith({
       jobId: 'job-5',
+      hrContactId: undefined,
       resumeId: 'resume-current',
       status: ApplicationStatus.PENDING,
     });
