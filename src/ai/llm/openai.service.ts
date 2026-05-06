@@ -33,4 +33,8 @@ export class OpenAIService {
   async embed(text: string): Promise<number[]> {
     return this.embeddings.embedQuery(text);
   }
+
+  getEmbeddings() {
+    return this.embeddings;
+  }
 }

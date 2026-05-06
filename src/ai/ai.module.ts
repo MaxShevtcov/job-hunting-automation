@@ -6,6 +6,7 @@ import { QdrantModule } from './rag/qdrant.module';
 import { ResumesModule } from '../resumes/resumes.module';
 import { CHECKPOINTER_TOKEN, checkpointerProvider } from './langgraph/checkpointer.provider';
 import { OpenAIService } from './llm/openai.service';
+import { RagService } from './rag/rag.service';
 
 export { CHECKPOINTER_TOKEN };
 
@@ -17,7 +18,7 @@ export { CHECKPOINTER_TOKEN };
     ResumesModule,
     ApplicationsModule,
   ],
-  providers: [checkpointerProvider, OpenAIService],
-  exports: [CHECKPOINTER_TOKEN, OpenAIService],
+  providers: [checkpointerProvider, OpenAIService, RagService],
+  exports: [CHECKPOINTER_TOKEN, OpenAIService, RagService],
 })
 export class AiModule {}
