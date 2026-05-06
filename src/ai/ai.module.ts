@@ -9,6 +9,7 @@ import { OpenAIService } from './llm/openai.service';
 import { RagService } from './rag/rag.service';
 import { ResumeAdaptationGraph } from './langgraph/graphs/resume-adaptation.graph';
 import { CoverLetterGraph } from './langgraph/graphs/cover-letter.graph';
+import { CommunicationGraph } from './langgraph/graphs/communication.graph';
 
 export { CHECKPOINTER_TOKEN };
 
@@ -26,7 +27,15 @@ export { CHECKPOINTER_TOKEN };
     RagService,
     ResumeAdaptationGraph,
     CoverLetterGraph,
+    CommunicationGraph,
   ],
-  exports: [CHECKPOINTER_TOKEN, OpenAIService, RagService, ResumeAdaptationGraph, CoverLetterGraph],
+  exports: [
+    CHECKPOINTER_TOKEN,
+    OpenAIService,
+    RagService,
+    ResumeAdaptationGraph,
+    CoverLetterGraph,
+    CommunicationGraph,
+  ],
 })
 export class AiModule {}
