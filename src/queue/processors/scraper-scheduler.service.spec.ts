@@ -3,10 +3,12 @@ import { ScraperSchedulerService } from './scraper-scheduler.service';
 describe('ScraperSchedulerService', () => {
   let service: ScraperSchedulerService;
   let scraperQueue: { add: jest.Mock };
+  let communicationQueue: { add: jest.Mock };
 
   beforeEach(() => {
     scraperQueue = { add: jest.fn().mockResolvedValue(undefined) };
-    service = new ScraperSchedulerService(scraperQueue as any);
+    communicationQueue = { add: jest.fn().mockResolvedValue(undefined) };
+    service = new ScraperSchedulerService(scraperQueue as any, communicationQueue as any);
   });
 
   it('should schedule telegram scraping', async () => {
@@ -30,5 +32,10 @@ describe('ScraperSchedulerService', () => {
       keywords: 'backend engineer',
       location: 'Russia',
     });
+  });
+
+  it('should schedule check inbox on communication queue', async () => {
+    await service.scheduleCheckInbox();
+    expect(communicationQueue.add).toHaveBeenCalledWith('check-inbox', {});
   });
 });

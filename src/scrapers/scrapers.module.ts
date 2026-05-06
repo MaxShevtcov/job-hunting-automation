@@ -11,7 +11,13 @@ import { ScrapeProcessor } from '../queue/processors/scrape.processor';
 import { ScraperSchedulerService } from '../queue/processors/scraper-scheduler.service';
 
 @Module({
-  imports: [BullModule.registerQueue({ name: 'scraper' }), JobsModule, HRContactsModule, HhScraperModule],
+  imports: [
+    BullModule.registerQueue({ name: 'scraper' }),
+    BullModule.registerQueue({ name: 'communication' }),
+    JobsModule,
+    HRContactsModule,
+    HhScraperModule,
+  ],
   providers: [PlaywrightService, TelegramChannelScraper, HabrScraper, LinkedInScraper, ScrapeProcessor, ScraperSchedulerService],
   exports: [TelegramChannelScraper, HabrScraper, LinkedInScraper],
 })

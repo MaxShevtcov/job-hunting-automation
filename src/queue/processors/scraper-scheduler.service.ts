@@ -5,11 +5,19 @@ import { Queue } from 'bullmq';
 
 @Injectable()
 export class ScraperSchedulerService {
-  constructor(@InjectQueue('scraper') private readonly scraperQueue: Queue) {}
+  constructor(
+    @InjectQueue('scraper') private readonly scraperQueue: Queue,
+    @InjectQueue('communication') private readonly communicationQueue: Queue,
+  ) {}
 
   @Cron('0 */2 * * *')
   async scheduleTelegram(): Promise<void> {
     await this.scraperQueue.add('scrape-telegram', {});
+  }
+
+  @Cron('*/30 * * * *')
+  async scheduleCheckInbox(): Promise<void> {
+    await this.communicationQueue.add('check-inbox', {});
   }
 
   @Cron('0 */2 * * *')
